@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>プライバシーポリシー / Privacy Policy — 個人用予約投稿</title><link rel="stylesheet" href="style.css"></head>
+<body><main>
+<h1>プライバシーポリシー</h1>
+<p class="sub">個人用予約投稿（Personal YouTube Scheduler）— 施行日 2026-12-12</p>
+<p>このツールの利用者は運営者本人だけです。初回利用前に、本ポリシーと<a href="https://www.youtube.com/t/terms">YouTube利用規約</a>への同意を確認します。</p>
+<h2>使うサービス</h2>
+<p>このツールは YouTube API Services（YouTube Data API v3）を使います。Google によるデータの扱いは <a href="https://policies.google.com/privacy">Google プライバシーポリシー</a>をご覧ください。</p>
+<h2>扱うデータと目的</h2>
+<ul>
+<li>認証、投稿先の照合、動画の投稿・予約、設定確認、重複防止、送信再開のためにデータを使用します。運営者の PC から、マニフェスト、動画、指定したサムネイルを読み取ります。審査免除の場合を除き、投稿前に審査結果ファイルの有無とサイズをローカルで確認します。<code>plan</code> は動画などのファイルパスや審査結果の参照先を端末に表示します。</li>
+<li>Google に OAuth 認証情報、動画、指定したサムネイル、タイトル、説明、タグ、カテゴリ、言語、公開設定、予約日時、子ども向け・合成メディアの申告、指定した再生リスト ID などを送信します。チャンネル情報（ID と名前など）、動画 ID、指定した動画の状態、アップロードの再開情報を取得します。</li>
+<li>ツールは Google への送信を除き、第三者へのデータ提供、分析、広告利用を行いません。</li>
+</ul>
+<h2>保存</h2>
+<ul>
+<li>運営者の PC に OAuth トークンと認証設定への参照、チャンネル情報、投稿履歴、動画の SHA-256、送信確認コード、再開用 URL を保存します。マニフェストと同じ場所の結果 JSON には、動画 ID、チャンネル ID、Studio URL、動画の SHA-256、予約日時、検証結果、取得した動画の状態を保存します。</li>
+<li>同意を確認した日時、本ポリシーの URL とバージョンを運営者の PC に保存します。</li>
+<li>認証トークンは利用に必要な期間保持します。運営者はスケジュールした <code>maintain</code> を毎日実行します。運営者は定期的に認証を確認し、認証トークンを除くAPI取得データを取得から30日以内に削除または更新します。ツールは期限切れの生成済み結果 JSON、チャンネル名、投稿履歴内の動画 ID・チャンネル ID、未完了の投稿履歴、再開情報を削除します。重複防止用の動画 SHA-256 は保持します。</li>
+</ul>
+<h2>許可の取り消しと削除</h2>
+<p><code>revoke</code> コマンドは Google に認証の失効を要求し、その場で対象チャンネルのローカル認証情報と関連する履歴・再開情報・結果 JSON を削除します。Google への要求が失敗した場合にもローカル削除を実行し、失敗を表示します。<a href="https://security.google.com/settings/security/permissions">Google のセキュリティ設定</a>からも許可を取り消せます。</p>
+<p>Google 側で取り消した場合は、ツールの実行中にトークン更新の応答から失効を検知した時点で同じローカル削除を行います。削除エラーは画面に表示します。重複防止用の動画 SHA-256 は保持します。この削除は PC 内のデータに適用されます。YouTube 上の動画や予約は YouTube Studio で管理できます。</p>
+<h2>お問い合わせ</h2>
+<p><a href="https://github.com/AMBERandCYAN/yt-scheduler-site/issues">GitHub リポジトリの Issues</a> からご連絡ください。投稿は公開されるため、個人情報や認証情報の記載はお控えください。</p>
+<p>このサイトのホスティングに使用する GitHub Pages は、セキュリティのために閲覧者の IP アドレスを記録します。詳しくは <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">GitHub Pages のデータ収集について</a>をご覧ください。</p>
+<section lang="en">
+<h2>Privacy Policy</h2>
+<p>The tool is for the operator's personal use. Before first use, the tool confirms agreement to this Privacy Policy and the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>. The tool uses the YouTube API Services (YouTube Data API v3). See the <a href="https://policies.google.com/privacy">Google Privacy Policy</a> for how Google handles data.</p>
+<h3>Data and purposes</h3>
+<p>The tool uses data to authorize access, verify the destination channel, upload and schedule videos, verify settings, prevent duplicate uploads, and resume interrupted uploads. It reads the manifest, video and any specified thumbnail from the operator's PC. Unless exempt from review, the tool checks locally that review files exist and are nonempty. The <code>plan</code> command displays file paths and review file references in the terminal.</p>
+<p>The tool sends Google OAuth credentials, the video, any specified thumbnail, title, description, tags, category, language, privacy settings, scheduled publication time, made-for-kids and synthetic-media declarations, and any specified playlist ID. It receives channel information such as the ID and title, video IDs, the status of specified videos, and information for resuming uploads. Apart from sending data to Google, the tool does not share it with third parties or use it for analytics or advertising.</p>
+<h3>Storage and retention</h3>
+<p>The operator's PC stores OAuth tokens and a reference to the OAuth configuration, channel information, upload history, video SHA-256 hashes, upload confirmation codes, and resumable-upload URLs. Result JSON files beside the manifest contain the video ID, channel ID, Studio URL, video SHA-256, scheduled time, verification result, and the video status returned by YouTube.</p>
+<p>The tool stores the consent date and time and the URL and version of this policy on the operator's PC.</p>
+<p>OAuth tokens are kept for as long as needed. The operator runs <code>maintain</code> daily on a schedule. The operator periodically verifies authorization and deletes or refreshes API data other than authorization tokens within 30 days of collection. The tool deletes expired result JSON files it generated, channel titles, video and channel IDs in the upload history, pending upload records, and resumable-upload state. Video SHA-256 hashes are kept to prevent duplicate uploads.</p>
+<h3>Revoking access and deleting data</h3>
+<p>The <code>revoke</code> command asks Google to revoke access and deletes the selected channel's local credentials, associated upload history, resumable-upload state, and result JSON files during that run. If the request to Google fails, the tool still performs local deletion and reports the failure. You can also revoke access in <a href="https://security.google.com/settings/security/permissions">Google security settings</a>.</p>
+<p>After revocation on Google's side, the tool performs the same local deletion when a token refresh detects it during a run. The tool reports deletion errors in the terminal. It keeps video SHA-256 hashes to prevent duplicate uploads. This deletion applies to data on the PC. Videos and schedules on YouTube can be managed in YouTube Studio.</p>
+<h3>Contact and website hosting</h3>
+<p>Contact the operator through <a href="https://github.com/AMBERandCYAN/yt-scheduler-site/issues">GitHub Issues</a>. Issues are public, so please keep personal information and credentials out of them.</p>
+<p>GitHub Pages hosts this site and logs visitors' IP addresses for security. See <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">GitHub Pages data collection</a>.</p>
+</section>
+</main></body></html>
